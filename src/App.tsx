@@ -17,7 +17,6 @@ import {
   SprayWall,
   useInteractionFX,
 } from "./Effects";
-<<<<<<< HEAD
 import PolyProjects, { Lightbox, type Artifact } from "./PolyProjects";
 
 type PagePath = "/" | "/projects" | "/certificates";
@@ -99,113 +98,11 @@ const certificateArtifacts: Artifact[] = certificates.map((certificate) => ({
   caption: certificate.title,
   detail: `${certificate.issuer} / ${certificate.date}`,
 }));
-=======
-
-type PagePath = "/" | "/projects" | "/certificates" | "/achievements";
-
-const projects = [
-  {
-    no: "001",
-    title: "PACE",
-    kind: "PRODUCT / RUN CULTURE",
-    year: "2025",
-    copy: "A social running platform built around the feeling of showing up, not just finishing first.",
-    className: "pace",
-    mark: "P/",
-  },
-  {
-    no: "002",
-    title: "COMMON GROUND",
-    kind: "BRAND / COMMUNITY",
-    year: "2024",
-    copy: "Identity and digital home for a neighborhood café where people, coffee and good ideas mix.",
-    className: "ground",
-    mark: "CG",
-  },
-  {
-    no: "003",
-    title: "SIDE QUEST",
-    kind: "CODE / EXPERIMENT",
-    year: "2024",
-    copy: "A browser playground made from physics, chance, sound and a refusal to sit still.",
-    className: "quest",
-    mark: "S+Q",
-  },
-  {
-    no: "004",
-    title: "NO FIXED ADDRESS",
-    kind: "EDITORIAL / WEB",
-    year: "2023",
-    copy: "A living archive for independent artists making work between cities, scenes and disciplines.",
-    className: "address",
-    mark: "NFA",
-  },
-];
-
-const certificates = [
-  {
-    code: "CERT—01",
-    title: "Google UX Design",
-    issuer: "Google / Coursera",
-    year: "2025",
-    note: "Seven-course professional certificate",
-  },
-  {
-    code: "CERT—02",
-    title: "Frontend Developer",
-    issuer: "Meta",
-    year: "2024",
-    note: "Advanced React and interface engineering",
-  },
-  {
-    code: "CERT—03",
-    title: "Design Systems",
-    issuer: "Interaction Design Foundation",
-    year: "2023",
-    note: "Scalable foundations and component thinking",
-  },
-  {
-    code: "CERT—04",
-    title: "Creative Coding",
-    issuer: "UAL Creative Computing",
-    year: "2023",
-    note: "Generative form, motion and interaction",
-  },
-];
-
-const achievements = [
-  {
-    place: "WINNER",
-    title: "Best Student Project",
-    body: "Awwwards Academy jury selection for a playful urban mobility experience.",
-    year: "2024",
-    number: "01",
-  },
-  {
-    place: "FINALIST",
-    title: "Young Creatives Award",
-    body: "Recognised for a community-led visual identity with a distinctly local voice.",
-    year: "2024",
-    number: "02",
-  },
-  {
-    place: "FEATURED",
-    title: "CSS Design Awards",
-    body: "Special Kudos for interaction, typography and experimental art direction.",
-    year: "2023",
-    number: "03",
-  },
-];
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
 
 function usePage() {
   const getPath = () => {
     const path = window.location.pathname;
-<<<<<<< HEAD
     return ["/", "/projects", "/certificates"].includes(path)
-=======
-    return ["/", "/projects", "/certificates", "/achievements"].includes(path)
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
       ? (path as PagePath)
       : "/";
   };
@@ -278,11 +175,7 @@ function Header({ page, go }: { page: PagePath; go: (path: PagePath) => void }) 
   return (
     <header className="site-header">
       <Link to="/" go={go} className="logo">
-<<<<<<< HEAD
         R/H<span>25</span>
-=======
-        A/M<span>25</span>
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
       </Link>
       <nav aria-label="Main navigation">
         <Link to="/projects" go={go} className={page === "/projects" ? "active" : ""} data-magnet>
@@ -291,16 +184,8 @@ function Header({ page, go }: { page: PagePath; go: (path: PagePath) => void }) 
         <Link to="/certificates" go={go} className={page === "/certificates" ? "active" : ""} data-magnet>
           <ScrambleText text="Certificates" />
         </Link>
-<<<<<<< HEAD
       </nav>
       <a href="mailto:rudyhamrul12@gmail.com" className="header-contact" data-magnet>
-=======
-        <Link to="/achievements" go={go} className={page === "/achievements" ? "active" : ""} data-magnet>
-          <ScrambleText text="Achievements" />
-        </Link>
-      </nav>
-      <a href="mailto:hello@alexmorgan.design" className="header-contact" data-magnet>
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
         <span />
         Available
       </a>
@@ -313,21 +198,12 @@ function Footer() {
     <footer>
       <div className="footer-tag">DON&apos;T BE A STRANGER</div>
       <h2>LET&apos;S MAKE<br /><em>SOMETHING REAL.</em></h2>
-<<<<<<< HEAD
       <a href="mailto:rudyhamrul12@gmail.com" className="footer-mail" data-magnet>
         rudyhamrul12@gmail.com <ArrowIcon />
       </a>
       <div className="footer-line">
         <span>RUDY HAMRUL / 2025</span>
         <div><a href="https://www.linkedin.com/in/mohammad-rudy-hamrul/" target="_blank" rel="noopener noreferrer" aria-label="Rudy Hamrul on LinkedIn (opens in a new tab)" data-magnet>LINKEDIN ↗</a></div>
-=======
-      <a href="mailto:hello@alexmorgan.design" className="footer-mail" data-magnet>
-        hello@alexmorgan.design <ArrowIcon />
-      </a>
-      <div className="footer-line">
-        <span>ALEX MORGAN / 2025</span>
-        <div><a href="#instagram" data-magnet>IG</a><a href="#linkedin" data-magnet>LI</a><a href="#github" data-magnet>GH</a></div>
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
         <span>PSST — TYPE &quot;GOMUGOMU&quot; ANYWHERE</span>
       </div>
     </footer>
@@ -416,11 +292,7 @@ function InteractionLab() {
           }}
           aria-label="Remix the poster"
         >
-<<<<<<< HEAD
           <span className="poster-code">RH—EXP / 00{remix + 1}</span>
-=======
-          <span className="poster-code">AM—EXP / 00{remix + 1}</span>
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
           <span className="poster-orbit" />
           <span className="poster-word">{active.word}</span>
           <span className="poster-sub">{active.sub}</span>
@@ -492,22 +364,14 @@ function Home({ go, soundOn }: { go: (path: PagePath) => void; soundOn: boolean 
             <span className="flicker">GOOD ENERGY.</span>
           </h1>
           <p className="hero-copy">
-<<<<<<< HEAD
             I&apos;m <strong>Rudy</strong>, a cheerful designer + coder making digital work that feels
-=======
-            I&apos;m <strong>Alex</strong>, a cheerful designer + coder making digital work that feels
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
             useful, human and a little unexpected.
           </p>
         </div>
         <div className="hero-collage">
           <div className="tape tape-one" />
           <div className="tape tape-two" />
-<<<<<<< HEAD
           <img src="/rudy.jpg" alt="Rudy holding a stick of candied fruit at a night market" />
-=======
-          <img src="/portrait.png" alt="Alex smiling in a blue jacket" />
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
           <div className="photo-note">YES, I&apos;M<br />ALWAYS THIS<br />EXCITED.</div>
           <Burst onClick={() => setMood((mood + 1) % moods.length)}>
             {moods[mood][0]}<br />{moods[mood][1]}
@@ -553,37 +417,19 @@ function Home({ go, soundOn }: { go: (path: PagePath) => void; soundOn: boolean 
         <p className="kicker">PICK A POSTER / STAY CURIOUS</p>
         <div className="doorway-grid">
           <Link to="/projects" go={go} className="doorway projects-door" data-tilt>
-<<<<<<< HEAD
             <span className="door-no">01 / 02</span>
-=======
-            <span className="door-no">01 / 04</span>
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
             <div className="door-mark">P+</div>
             <h3><ScrambleText text="PROJECTS" /></h3>
             <p>Selected things I&apos;ve made, broken and made better.</p>
             <ArrowIcon />
           </Link>
           <Link to="/certificates" go={go} className="doorway certs-door" data-tilt>
-<<<<<<< HEAD
             <span className="door-no">02 / 02</span>
-=======
-            <span className="door-no">02 / 04</span>
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
             <div className="seal-mark">VERIFIED<br />KNOWLEDGE</div>
             <h3><ScrambleText text="CERTIFICATES" /></h3>
             <p>Receipts for the learning, practice and late nights.</p>
             <ArrowIcon />
           </Link>
-<<<<<<< HEAD
-=======
-          <Link to="/achievements" go={go} className="doorway awards-door" data-tilt>
-            <span className="door-no">03 / 04</span>
-            <div className="award-mark">1</div>
-            <h3><ScrambleText text="ACHIEVEMENTS" /></h3>
-            <p>Good moments, kind recognition and reasons to keep going.</p>
-            <ArrowIcon />
-          </Link>
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
         </div>
       </section>
     </>
@@ -645,7 +491,6 @@ function TreasureMap() {
 }
 
 function ProjectsPage() {
-<<<<<<< HEAD
   return (
     <>
       <PageIntro
@@ -661,71 +506,6 @@ function ProjectsPage() {
         </span>
       </div>
       <PolyProjects />
-=======
-  const [openProject, setOpenProject] = useState<number | null>(null);
-
-  const moveProject = (event: PointerEvent<HTMLDivElement>) => {
-    const box = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty("--project-x", `${((event.clientX - box.left) / box.width - .5) * 24}px`);
-    event.currentTarget.style.setProperty("--project-y", `${((event.clientY - box.top) / box.height - .5) * 24}px`);
-  };
-
-  return (
-    <>
-      <PageIntro
-        label="PROJECT ARCHIVE / 2023—2025"
-        title="WORK WITH"
-        accent="A PULSE."
-        copy="Digital products, identities and experiments made for real people in the beautifully messy real world."
-        count="04"
-      />
-      <section className="projects-page">
-        {projects.map((project, index) => (
-          <article className={`project ${project.className} ${openProject === index ? "project-open" : ""}`} key={project.title}>
-            <div className="project-meta">
-              <span>{project.no}</span>
-              <span>{project.kind}</span>
-              <span>{project.year}</span>
-            </div>
-            <div
-              className="project-visual"
-              data-tilt
-              onPointerMove={moveProject}
-              onPointerLeave={(event) => {
-                event.currentTarget.style.setProperty("--project-x", "0px");
-                event.currentTarget.style.setProperty("--project-y", "0px");
-              }}
-            >
-              <span className="project-mark">{project.mark}</span>
-              <span className="visual-grid" />
-              {index === 0 && <div className="running-track"><i /><i /><i /></div>}
-              {index === 1 && <div className="cup-shape">GOOD<br />COFFEE</div>}
-              {index === 2 && <div className="orbit-shape"><i /><b /></div>}
-              {index === 3 && <div className="poster-stack"><i>N</i><i>F</i><i>A</i></div>}
-            </div>
-            <div className="project-bottom">
-              <h2><ScrambleText text={project.title} /></h2>
-              <p>{project.copy}</p>
-              <button
-                type="button"
-                aria-label={`${openProject === index ? "Close" : "Open"} ${project.title} field notes`}
-                aria-expanded={openProject === index}
-                onClick={() => setOpenProject(openProject === index ? null : index)}
-                data-magnet
-              >
-                <ArrowIcon />
-              </button>
-            </div>
-            <div className="project-notes">
-              <div><span>ROLE</span><strong>{index % 2 ? "Brand designer" : "Product designer"}</strong></div>
-              <div><span>MADE WITH</span><strong>{index % 2 ? "Type, print + code" : "Research, React + motion"}</strong></div>
-              <div><span>FIELD NOTE</span><strong>{index % 2 ? "Keep it local. Keep it loud." : "Useful can still feel unexpected."}</strong></div>
-              <button type="button" data-magnet>ENTER CASE STUDY <ArrowIcon /></button>
-            </div>
-          </article>
-        ))}
-      </section>
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
     </>
   );
 }
@@ -741,10 +521,7 @@ function CertificatesPage() {
 
   const allVerified = verified.length === certificates.length;
   const [stampHits, setStampHits] = useState(0);
-<<<<<<< HEAD
   const [viewing, setViewing] = useState<number | null>(null);
-=======
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
 
   const stampAll = () => {
     setVerified(allVerified ? [] : certificates.map((_, index) => index));
@@ -758,11 +535,7 @@ function CertificatesPage() {
         title="THE PAPER"
         accent="TRAIL."
         copy="Formal proof of informal curiosity — courses, programs and deep dives that sharpened how I think and make."
-<<<<<<< HEAD
         count={String(certificates.length).padStart(2, "0")}
-=======
-        count="04"
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
       />
       <section className="certificate-page">
         <div className="certificate-sidebar">
@@ -780,7 +553,6 @@ function CertificatesPage() {
             Learning never really ends. These are just a few milestones along the way.
             <span className="stamp-count">{verified.length} / {certificates.length} STAMPED</span>
           </p>
-<<<<<<< HEAD
           <dl className="cert-summary">
             <div><dt>SPAN</dt><dd>2021 — 2024</dd></div>
             <div><dt>ISSUERS</dt><dd>Tricentis, Google, Cisco, ITE College East</dd></div>
@@ -843,34 +615,10 @@ function CertificatesPage() {
               </div>
               <div className="row-stamp">VERIFIED</div>
               {certificate.honour && <span className="honour-ribbon" aria-hidden="true">HONOUR ROLL</span>}
-=======
-        </div>
-        <div className="certificate-list">
-          {certificates.map((certificate, index) => (
-            <article key={certificate.code} className={verified.includes(index) ? "cert-verified" : ""}>
-              <div className="cert-code">{certificate.code}</div>
-              <div className="cert-main">
-                <span>{certificate.issuer}</span>
-                <h2><ScrambleText text={certificate.title} /></h2>
-                <p>{certificate.note}</p>
-              </div>
-              <div className="cert-year">{certificate.year}</div>
-              <div className="row-stamp">VERIFIED</div>
-              <button
-                aria-label={`${verified.includes(index) ? "Remove" : "Add"} verification stamp for ${certificate.title}`}
-                aria-pressed={verified.includes(index)}
-                type="button"
-                onClick={() => toggleCertificate(index)}
-                data-magnet
-              >
-                {verified.includes(index) ? "×" : <ArrowIcon />}
-              </button>
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
             </article>
           ))}
         </div>
       </section>
-<<<<<<< HEAD
       {viewing !== null && (
         <Lightbox
           items={certificateArtifacts}
@@ -879,63 +627,6 @@ function CertificatesPage() {
           onMove={setViewing}
         />
       )}
-=======
-    </>
-  );
-}
-
-function AchievementsPage() {
-  const [celebrated, setCelebrated] = useState<number[]>([]);
-
-  const celebrate = (index: number) => {
-    setCelebrated((current) =>
-      current.includes(index) ? current.filter((item) => item !== index) : [...current, index],
-    );
-  };
-
-  return (
-    <>
-      <PageIntro
-        label="ACHIEVEMENTS / SMALL WINS, BIG GRATITUDE"
-        title="MOMENTS OF"
-        accent="MOMENTUM."
-        copy="Recognition is never the point, but it is a lovely sign that something honest connected with someone."
-        count="03"
-      />
-      <section className="achievements-page">
-        {achievements.map((achievement, index) => (
-          <article
-            key={achievement.title}
-            className={`achievement achievement-${index + 1} ${celebrated.includes(index) ? "is-celebrated" : ""}`}
-            data-tilt
-          >
-            <div className="achievement-number">{achievement.number}</div>
-            <div className="achievement-place"><ScrambleText text={achievement.place} /></div>
-            <h2>{achievement.title}</h2>
-            <p>{achievement.body}</p>
-            <span className="achievement-year">{achievement.year}</span>
-            <div className="laurel" aria-hidden="true">(( + ))</div>
-            <button
-              className="celebrate-button"
-              type="button"
-              onClick={() => celebrate(index)}
-              aria-pressed={celebrated.includes(index)}
-              data-magnet
-            >
-              {celebrated.includes(index) ? "RESET THE MOMENT" : "MAKE SOME NOISE"}
-              <span>+</span>
-            </button>
-            <div className="celebration-bits" aria-hidden="true">
-              <i>+</i><i>×</i><i>01</i><i>!</i><i>+</i><i>×</i>
-            </div>
-          </article>
-        ))}
-        <div className="achievement-note">
-          KEEP<br />GOING
-          <span>↓</span>
-        </div>
-      </section>
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
     </>
   );
 }
@@ -1018,11 +709,7 @@ export default function App() {
       <div className="registration-mark reg-one" aria-hidden="true">+</div>
       <div className="registration-mark reg-two" aria-hidden="true">+</div>
       <div className="side-spec" aria-hidden="true">
-<<<<<<< HEAD
         <span>RH—25</span><i /><span>ROUGHLY PRECISE</span><i /><span>1000M COOL</span>
-=======
-        <span>AM—25</span><i /><span>ROUGHLY PRECISE</span><i /><span>1000M COOL</span>
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
       </div>
       <Hud />
       <button
@@ -1052,10 +739,6 @@ export default function App() {
         {page === "/" && <Home go={go} soundOn={soundOn} />}
         {page === "/projects" && <ProjectsPage />}
         {page === "/certificates" && <CertificatesPage />}
-<<<<<<< HEAD
-=======
-        {page === "/achievements" && <AchievementsPage />}
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
       </div>
       <Footer />
       {secret && <GomuOverlay onClose={closeSecret} />}

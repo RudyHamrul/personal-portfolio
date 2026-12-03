@@ -320,11 +320,7 @@ export function NeonTrail({ intense }: { intense: boolean }) {
 /* ---------- BOOT SCREEN ---------- */
 
 const BOOT_LINES = [
-<<<<<<< HEAD
   "> BOOTING RUDY.OS v25.0",
-=======
-  "> BOOTING ALEX.OS v25.0",
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
   "> LOADING NEON DRIVERS ............ OK",
   "> SHAKING SPRAY CANS .............. OK",
   "> CALIBRATING GOOD VIBES .......... OK",
@@ -379,11 +375,7 @@ export function BootScreen() {
   return (
     <div className={`boot-screen ${leaving ? "is-leaving" : ""}`} onClick={leave} role="presentation">
       <div className="boot-inner">
-<<<<<<< HEAD
         <div className="boot-logo" data-text="RUDY.OS">RUDY.OS</div>
-=======
-        <div className="boot-logo" data-text="ALEX.OS">ALEX.OS</div>
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
         <div className="boot-lines">
           {BOOT_LINES.filter((_, index) => progress >= index / BOOT_LINES.length).map((line) => (
             <p key={line}>{line}</p>
@@ -640,15 +632,9 @@ export function SprayWall({ soundOn }: { soundOn: boolean }) {
     ctx.drawImage(canvas, 0, 0);
     ctx.fillStyle = "#12d9ff";
     ctx.font = `${Math.round(output.width / 70)}px monospace`;
-<<<<<<< HEAD
     ctx.fillText("TAGGED ON RUDY HAMRUL'S WALL / 2025", 24, output.height - 24);
     const link = document.createElement("a");
     link.download = `rudy-wall-tag-${Date.now()}.png`;
-=======
-    ctx.fillText("TAGGED ON ALEX MORGAN'S WALL / 2025", 24, output.height - 24);
-    const link = document.createElement("a");
-    link.download = `alex-wall-tag-${Date.now()}.png`;
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
     link.href = output.toDataURL("image/png");
     link.click();
   };
@@ -696,11 +682,7 @@ export function SprayWall({ soundOn }: { soundOn: boolean }) {
       <div className="wall-frame">
         <div className={`wall-surface ${painted ? "is-painted" : ""}`}>
           <div className="wall-old-tags" aria-hidden="true">
-<<<<<<< HEAD
             <span>RH25</span>
-=======
-            <span>AM25</span>
->>>>>>> 1adc3db3d22f516bd3d22d337d7364bccaad44c2
             <span>STAY LOUD</span>
             <span>KICK IT</span>
           </div>
