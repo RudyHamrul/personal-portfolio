@@ -1,0 +1,747 @@
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type AnchorHTMLAttributes,
+  type CSSProperties,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
+import {
+  BootScreen,
+  GomuOverlay,
+  Hud,
+  NeonTrail,
+  ScrambleText,
+  SprayWall,
+  useInteractionFX,
+} from "./Effects";
+import PolyProjects, { Lightbox, type Artifact } from "./PolyProjects";
+
+type PagePath = "/" | "/projects" | "/certificates";
+
+type Certificate = {
+  code: string;
+  kind: string;
+  title: string;
+  issuer: string;
+  date: string;
+  year: string;
+  note: string;
+  skills: string[];
+  credential?: string;
+  verify?: string;
+  image: string;
+  honour?: boolean;
+};
+
+const certificates: Certificate[] = [
+  {
+    code: "CERT—01",
+    kind: "Certificate of Achievement",
+    title: "Testim Fundamentals — Creating Automated Tests",
+    issuer: "Tricentis",
+    date: "15 Apr 2024",
+    year: "2024",
+    note:
+      "Tricentis-certified course on creating automated tests with Testim, covering how to build, run and maintain reliable automated UI tests instead of repeating checks by hand.",
+    skills: ["Test automation", "Quality assurance", "Testim"],
+    credential: "g3kszpenb6z8",
+    verify: "https://verify.skilljar.com/c/g3kszpenb6z8",
+    image: "/certs/tricentis-testim.png",
+  },
+  {
+    code: "CERT—02",
+    kind: "Course Certificate",
+    title: "Technical Support Fundamentals",
+    issuer: "Google / Coursera",
+    date: "8 Apr 2022",
+    year: "2022",
+    note:
+      "Online course authorised by Google and offered through Coursera, covering the foundations of IT support: hardware, operating systems, networking, software and troubleshooting everyday user problems.",
+    skills: ["IT support", "Troubleshooting", "Networking basics"],
+    credential: "LDJPWF5EEUUW",
+    verify: "https://coursera.org/verify/LDJPWF5EEUUW",
+    image: "/certs/google-tech-support.png",
+  },
+  {
+    code: "CERT—03",
+    kind: "Course Completion",
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco Networking Academy",
+    date: "13 Apr 2021",
+    year: "2021",
+    note:
+      "Completed through ITE College East (ICT, Simei). Covered the global impact of cyber threats, how networks are vulnerable to attack, how attacks affect industries, and Cisco's approach to threat detection and defence.",
+    skills: ["Cybersecurity", "Threat detection", "Network security"],
+    image: "/certs/cisco-intro-cybersecurity.png",
+  },
+  {
+    code: "CERT—04",
+    kind: "Academic Honour",
+    title: "Director's List",
+    issuer: "ITE College East",
+    date: "Jan – Jun 2021",
+    year: "2021",
+    note:
+      "Admitted to the Director's List for meritorious academic performance while studying the Nitec in Infocomm Technology at the School of Electronics & InfoComm.",
+    skills: ["Nitec in Infocomm Technology", "Academic excellence"],
+    image: "/certs/ite-directors-list.png",
+    honour: true,
+  },
+];
+
+const certificateArtifacts: Artifact[] = certificates.map((certificate) => ({
+  src: certificate.image,
+  label: certificate.code,
+  caption: certificate.title,
+  detail: `${certificate.issuer} / ${certificate.date}`,
+}));
+
+function usePage() {
+  const getPath = () => {
+    const path = window.location.pathname;
+    return ["/", "/projects", "/certificates"].includes(path)
+      ? (path as PagePath)
+      : "/";
+  };
+  const [page, setPage] = useState<PagePath>(getPath);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setPage(getPath());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const go = (path: PagePath) => {
+    if (path !== page) window.history.pushState({}, "", path);
+    setPage(path);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return { page, go };
+}
+
+function Link({
+  to,
+  go,
+  children,
+  className = "",
+  ...rest
+}: {
+  to: PagePath;
+  go: (path: PagePath) => void;
+  children: ReactNode;
+  className?: string;
+} & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "onClick">) {
+  return (
+    <a
+      {...rest}
+      href={to}
+      className={className}
+      onClick={(event) => {
+        event.preventDefault();
+        go(to);
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 19 19 5M8 5h11v11" />
+    </svg>
+  );
+}
+
+function Burst({ children, onClick }: { children: ReactNode; onClick?: () => void }) {
+  return onClick ? (
+    <button className="burst burst-button" type="button" onClick={onClick} aria-label="Change the hero mood" data-magnet>
+      {children}
+    </button>
+  ) : (
+    <div className="burst">{children}</div>
+  );
+}
+
+function Header({ page, go }: { page: PagePath; go: (path: PagePath) => void }) {
+  return (
+    <header className="site-header">
+      <Link to="/" go={go} className="logo">
+        R/H<span>25</span>
+      </Link>
+      <nav aria-label="Main navigation">
+        <Link to="/projects" go={go} className={page === "/projects" ? "active" : ""} data-magnet>
+          <ScrambleText text="Projects" />
+        </Link>
+        <Link to="/certificates" go={go} className={page === "/certificates" ? "active" : ""} data-magnet>
+          <ScrambleText text="Certificates" />
+        </Link>
+      </nav>
+      <a href="mailto:rudyhamrul12@gmail.com" className="header-contact" data-magnet>
+        <span />
+        Available
+      </a>
+    </header>
+  );
+}
+
+function Footer() {
+  return (
+    <footer>
+      <div className="footer-tag">DON&apos;T BE A STRANGER</div>
+      <h2>LET&apos;S MAKE<br /><em>SOMETHING REAL.</em></h2>
+      <a href="mailto:rudyhamrul12@gmail.com" className="footer-mail" data-magnet>
+        rudyhamrul12@gmail.com <ArrowIcon />
+      </a>
+      <div className="footer-line">
+        <span>RUDY HAMRUL / 2025</span>
+        <div><a href="https://www.linkedin.com/in/mohammad-rudy-hamrul/" target="_blank" rel="noopener noreferrer" aria-label="Rudy Hamrul on LinkedIn (opens in a new tab)" data-magnet>LINKEDIN ↗</a></div>
+        <span>PSST — TYPE &quot;GOMUGOMU&quot; ANYWHERE</span>
+      </div>
+    </footer>
+  );
+}
+
+const remixes = [
+  { word: "MAKE", sub: "THINGS WITH A PULSE", className: "remix-red" },
+  { word: "PLAY", sub: "SERIOUSLY. NOT SAFELY.", className: "remix-blue" },
+  { word: "MOVE", sub: "IDEAS INTO THE STREET", className: "remix-acid" },
+  { word: "FEEL", sub: "FIRST. POLISH LATER.", className: "remix-grey" },
+];
+
+function InteractionLab() {
+  const [remix, setRemix] = useState(0);
+  const [layers, setLayers] = useState({ grid: true, noise: true, chaos: true });
+  const active = remixes[remix];
+
+  const movePoster = (event: PointerEvent<HTMLButtonElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - box.left) / box.width - 0.5) * 2;
+    const y = ((event.clientY - box.top) / box.height - 0.5) * 2;
+    event.currentTarget.style.setProperty("--px", x.toFixed(3));
+    event.currentTarget.style.setProperty("--py", y.toFixed(3));
+    event.currentTarget.style.setProperty("--poster-x", `${x * 22}px`);
+    event.currentTarget.style.setProperty("--poster-y", `${y * 22}px`);
+    event.currentTarget.style.setProperty("--poster-r", `${x * 4}deg`);
+    event.currentTarget.style.setProperty("--orbit-x", `${x * -45}px`);
+    event.currentTarget.style.setProperty("--orbit-y", `${y * -45}px`);
+    event.currentTarget.style.setProperty("--cross-r", `${15 + x * 20}deg`);
+  };
+
+  const toggleLayer = (layer: keyof typeof layers) => {
+    setLayers((current) => ({ ...current, [layer]: !current[layer] }));
+  };
+
+  return (
+    <section className="interaction-lab">
+      <div className="lab-heading">
+        <div>
+          <p className="kicker">INTERACTIVE BREAK / 02</p>
+          <h2>MAKE SOME<br /><em>NOISE.</em></h2>
+        </div>
+        <p>
+          This page is not precious. Move around, switch the layers and hit the poster until it feels right.
+        </p>
+      </div>
+
+      <div className="lab-console">
+        <div className="lab-controls">
+          <div className="control-title"><span>LIVE</span> PRINT CONTROLS</div>
+          {(["grid", "noise", "chaos"] as const).map((layer, index) => (
+            <button
+              type="button"
+              key={layer}
+              className={layers[layer] ? "on" : ""}
+              onClick={() => toggleLayer(layer)}
+            >
+              <span>0{index + 1}</span>
+              {layer}
+              <i>{layers[layer] ? "ON" : "OFF"}</i>
+            </button>
+          ))}
+          <div className="ink-key">
+            <span style={{ background: "#e4472e" }} />
+            <span style={{ background: "#2447d8" }} />
+            <span style={{ background: "#d6ee42" }} />
+            <small>RISO INKS / 3</small>
+          </div>
+        </div>
+
+        <button
+          className={`remix-poster ${active.className} ${layers.grid ? "has-grid" : ""} ${layers.noise ? "has-noise" : ""} ${layers.chaos ? "has-chaos" : ""}`}
+          type="button"
+          onClick={() => setRemix((remix + 1) % remixes.length)}
+          onPointerMove={movePoster}
+          onPointerLeave={(event) => {
+            event.currentTarget.style.setProperty("--px", "0");
+            event.currentTarget.style.setProperty("--py", "0");
+            event.currentTarget.style.setProperty("--poster-x", "0px");
+            event.currentTarget.style.setProperty("--poster-y", "0px");
+            event.currentTarget.style.setProperty("--poster-r", "0deg");
+            event.currentTarget.style.setProperty("--orbit-x", "0px");
+            event.currentTarget.style.setProperty("--orbit-y", "0px");
+            event.currentTarget.style.setProperty("--cross-r", "15deg");
+          }}
+          aria-label="Remix the poster"
+        >
+          <span className="poster-code">RH—EXP / 00{remix + 1}</span>
+          <span className="poster-orbit" />
+          <span className="poster-word">{active.word}</span>
+          <span className="poster-sub">{active.sub}</span>
+          <span className="poster-cross">+</span>
+          <span className="poster-ghost">{active.word}</span>
+          <span className="poster-prompt">TAP TO REMIX ↗</span>
+        </button>
+
+        <div className="lab-readout">
+          <span>POINTER X/Y</span>
+          <strong>{String(remix + 1).padStart(2, "0")}</strong>
+          <p>Every outcome is temporary.<br />That&apos;s the good part.</p>
+          <div className="barcode" aria-hidden="true" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Home({ go, soundOn }: { go: (path: PagePath) => void; soundOn: boolean }) {
+  const moods = [
+    ["OPEN", "TO WORK"],
+    ["STAY", "CURIOUS"],
+    ["MAKE", "A MESS"],
+    ["GOOD", "ENERGY"],
+  ];
+  const [mood, setMood] = useState(0);
+
+  const moveHero = (event: PointerEvent<HTMLElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width;
+    const y = (event.clientY - box.top) / box.height;
+    event.currentTarget.style.setProperty("--mouse-x", `${x * 100}%`);
+    event.currentTarget.style.setProperty("--mouse-y", `${y * 100}%`);
+    event.currentTarget.style.setProperty("--tilt-x", `${(x - 0.5) * 10}deg`);
+    event.currentTarget.style.setProperty("--tilt-y", `${(0.5 - y) * 8}deg`);
+    event.currentTarget.style.setProperty("--drift-a", `${(x - 0.5) * -18}px`);
+    event.currentTarget.style.setProperty("--drift-b", `${(x - 0.5) * 18}px`);
+  };
+
+  return (
+    <>
+      <section
+        className="home-hero"
+        onPointerMove={moveHero}
+        onPointerLeave={(event) => {
+          event.currentTarget.style.setProperty("--tilt-x", "0deg");
+          event.currentTarget.style.setProperty("--tilt-y", "0deg");
+          event.currentTarget.style.setProperty("--drift-a", "0px");
+          event.currentTarget.style.setProperty("--drift-b", "0px");
+        }}
+      >
+        <div className="cursor-halo" aria-hidden="true" />
+        <div className="graffiti-tag tag-no-rules" aria-hidden="true">NO RULES</div>
+        <div className="graffiti-tag tag-future" aria-hidden="true">FUTURE<br />IS NOW</div>
+        <div className="hero-type">
+          <svg className="neon-crown" viewBox="0 0 120 84" aria-hidden="true">
+            <path d="M8 74 L18 22 L40 56 L60 8 L80 56 L102 22 L112 74 Z" />
+            <path d="M18 22 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M60 8 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M102 22 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0" />
+          </svg>
+          <span className="vertical-note">DESIGNING BETWEEN THE LINES — NYC</span>
+          <p className="kicker">MULTIDISCIPLINARY CREATIVE / HUMAN PERSON</p>
+          <h1>
+            <span>BIG IDEAS.</span>
+            <span className="rough-outline">
+              ROUGH EDGES.
+              <span className="drips" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+            </span>
+            <span className="flicker">GOOD ENERGY.</span>
+          </h1>
+          <p className="hero-copy">
+            I&apos;m <strong>Rudy</strong>, a cheerful designer + coder making digital work that feels
+            useful, human and a little unexpected.
+          </p>
+        </div>
+        <div className="hero-collage">
+          <div className="tape tape-one" />
+          <div className="tape tape-two" />
+          <img src="/rudy.jpg" alt="Rudy holding a stick of candied fruit at a night market" />
+          <div className="photo-note">YES, I&apos;M<br />ALWAYS THIS<br />EXCITED.</div>
+          <Burst onClick={() => setMood((mood + 1) % moods.length)}>
+            {moods[mood][0]}<br />{moods[mood][1]}
+          </Burst>
+          <span className="scribble">+</span>
+        </div>
+        <div className="scroll-tag">SCROLL TO WANDER <span>↓</span></div>
+      </section>
+
+      <div className="street-ticker">
+        <div>
+          <span>DESIGN</span><b>+</b><span>CODE</span><b>+</b><span>FOOTBALL</span><b>+</b><span>RUNNING</span><b>+</b>
+          <span>DESIGN</span><b>+</b><span>CODE</span><b>+</b><span>FOOTBALL</span><b>+</b><span>RUNNING</span><b>+</b>
+        </div>
+      </div>
+
+      <section className="manifesto">
+        <div className="section-index">ABOUT / 01</div>
+        <h2>PASSIONATE ABOUT<br />THE <em>PROCESS,</em><br />NOT PERFECTION.</h2>
+        <div className="manifesto-copy">
+          <p className="large">
+            I like ideas with fingerprints on them — work that is thoughtful, lived-in and full of character.
+          </p>
+          <div className="two-copy">
+            <p>
+              My sweet spot is where design, code and culture overlap. I care about clear thinking,
+              expressive type and tiny interactions that make people smile.
+            </p>
+            <p>
+              Off-screen, I&apos;m most likely chasing a football, finding a new running route or saying yes
+              to a plan before I know what it is.
+            </p>
+          </div>
+        </div>
+        <div className="hand-note">made with<br />curiosity<br />&amp; care</div>
+      </section>
+
+      <InteractionLab />
+
+      <SprayWall soundOn={soundOn} />
+
+      <section className="doorways">
+        <p className="kicker">PICK A POSTER / STAY CURIOUS</p>
+        <div className="doorway-grid">
+          <Link to="/projects" go={go} className="doorway projects-door" data-tilt>
+            <span className="door-no">01 / 02</span>
+            <div className="door-mark">P+</div>
+            <h3><ScrambleText text="PROJECTS" /></h3>
+            <p>Selected things I&apos;ve made, broken and made better.</p>
+            <ArrowIcon />
+          </Link>
+          <Link to="/certificates" go={go} className="doorway certs-door" data-tilt>
+            <span className="door-no">02 / 02</span>
+            <div className="seal-mark">VERIFIED<br />KNOWLEDGE</div>
+            <h3><ScrambleText text="CERTIFICATES" /></h3>
+            <p>Receipts for the learning, practice and late nights.</p>
+            <ArrowIcon />
+          </Link>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function PageIntro({
+  label,
+  title,
+  accent,
+  copy,
+  count,
+}: {
+  label: string;
+  title: string;
+  accent: string;
+  copy: string;
+  count: string;
+}) {
+  return (
+    <section className="page-intro">
+      <TreasureMap />
+      <div className="page-label">{label}</div>
+      <h1><ScrambleText text={title} /><br /><em><ScrambleText text={accent} /></em></h1>
+      <p>{copy}</p>
+      <div className="page-count">{count}<small>ARCHIVE<br />ENTRIES</small></div>
+      <span className="intro-x">×</span>
+    </section>
+  );
+}
+
+function TreasureMap() {
+  const [found, setFound] = useState(false);
+
+  return (
+    <div className={`treasure-map ${found ? "found" : ""}`} aria-label="Interactive treasure map">
+      <span className="map-island island-one" />
+      <span className="map-island island-two" />
+      <span className="map-island island-three" />
+      <span className="map-route" />
+      <span className="map-compass">N<br /><i>+</i></span>
+      <button
+        className="map-x"
+        type="button"
+        onClick={() => setFound(!found)}
+        aria-expanded={found}
+        aria-label="Check the treasure map"
+        data-magnet
+      >
+        ×
+      </button>
+      <div className="treasure-note">
+        <strong>FOUND IT.</strong>
+        <span>Turns out the real treasure was the work we made along the way.</span>
+        <small>GRAND LINE OF IDEAS / PSST — TYPE GOMUGOMU</small>
+      </div>
+    </div>
+  );
+}
+
+function ProjectsPage() {
+  return (
+    <>
+      <PageIntro
+        label="PROJECT ARCHIVE / POLY PROJECTS"
+        title="WORK WITH"
+        accent="A PULSE."
+        copy="Digital products, identities and experiments made for real people in the beautifully messy real world."
+        count="02"
+      />
+      <div className="project-tabs">
+        <span className="project-collection">
+          <span>01</span>Poly Projects<b>02</b>
+        </span>
+      </div>
+      <PolyProjects />
+    </>
+  );
+}
+
+function CertificatesPage() {
+  const [verified, setVerified] = useState<number[]>([]);
+
+  const toggleCertificate = (index: number) => {
+    setVerified((current) =>
+      current.includes(index) ? current.filter((item) => item !== index) : [...current, index],
+    );
+  };
+
+  const allVerified = verified.length === certificates.length;
+  const [stampHits, setStampHits] = useState(0);
+  const [viewing, setViewing] = useState<number | null>(null);
+
+  const stampAll = () => {
+    setVerified(allVerified ? [] : certificates.map((_, index) => index));
+    setStampHits((hits) => hits + 1);
+  };
+
+  return (
+    <>
+      <PageIntro
+        label="CERTIFICATE INDEX / ALWAYS LEARNING"
+        title="THE PAPER"
+        accent="TRAIL."
+        copy="Formal proof of informal curiosity — courses, programs and deep dives that sharpened how I think and make."
+        count={String(certificates.length).padStart(2, "0")}
+      />
+      <section className="certificate-page">
+        <div className="certificate-sidebar">
+          <button
+            type="button"
+            className={`verified-stamp ${allVerified ? "is-slammed" : ""}`}
+            key={stampHits}
+            onClick={stampAll}
+            aria-pressed={allVerified}
+            data-magnet
+          >
+            {allVerified ? <>ALL<br />+<br />VERIFIED</> : <>SLAM TO<br />+<br />VERIFY ALL</>}
+          </button>
+          <p>
+            Learning never really ends. These are just a few milestones along the way.
+            <span className="stamp-count">{verified.length} / {certificates.length} STAMPED</span>
+          </p>
+          <dl className="cert-summary">
+            <div><dt>SPAN</dt><dd>2021 — 2024</dd></div>
+            <div><dt>ISSUERS</dt><dd>Tricentis, Google, Cisco, ITE College East</dd></div>
+            <div><dt>FOCUS</dt><dd>Testing, IT support, cybersecurity</dd></div>
+          </dl>
+        </div>
+        <div className="cert-stack">
+          {certificates.map((certificate, index) => (
+            <article
+              key={certificate.code}
+              className={`cert-card ${verified.includes(index) ? "cert-verified" : ""} ${certificate.honour ? "is-honour" : ""}`}
+            >
+              <button
+                type="button"
+                className="cert-thumb"
+                onClick={() => setViewing(index)}
+                aria-label={`View ${certificate.title} certificate full screen`}
+              >
+                <span className="cert-tape" aria-hidden="true" />
+                <img src={certificate.image} alt="" loading="lazy" />
+                <span className="cert-thumb-hint" aria-hidden="true">ZOOM +</span>
+              </button>
+
+              <div className="cert-body">
+                <div className="cert-top">
+                  <span className="cert-code">{certificate.code}</span>
+                  <span className="cert-kind">{certificate.kind}</span>
+                  <span className="cert-year">{certificate.year}</span>
+                </div>
+                <span className="cert-issuer">{certificate.issuer}</span>
+                <h2><ScrambleText text={certificate.title} /></h2>
+                <p className="cert-note">{certificate.note}</p>
+                <div className="cert-skills">
+                  {certificate.skills.map((skill) => <span key={skill}>{skill}</span>)}
+                </div>
+                <dl className="cert-meta">
+                  <div><dt>ISSUED</dt><dd>{certificate.date}</dd></div>
+                  {certificate.credential && <div><dt>CREDENTIAL ID</dt><dd>{certificate.credential}</dd></div>}
+                </dl>
+                <div className="cert-actions">
+                  <button type="button" onClick={() => setViewing(index)} data-magnet>
+                    View certificate <span aria-hidden="true">+</span>
+                  </button>
+                  {certificate.verify && (
+                    <a href={certificate.verify} target="_blank" rel="noopener noreferrer" data-magnet>
+                      Verify online <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  <button
+                    className="cert-stamp-btn"
+                    aria-label={`${verified.includes(index) ? "Remove" : "Add"} verification stamp for ${certificate.title}`}
+                    aria-pressed={verified.includes(index)}
+                    type="button"
+                    onClick={() => toggleCertificate(index)}
+                    data-magnet
+                  >
+                    {verified.includes(index) ? "Unstamp ×" : "Stamp it ✓"}
+                  </button>
+                </div>
+              </div>
+              <div className="row-stamp">VERIFIED</div>
+              {certificate.honour && <span className="honour-ribbon" aria-hidden="true">HONOUR ROLL</span>}
+            </article>
+          ))}
+        </div>
+      </section>
+      {viewing !== null && (
+        <Lightbox
+          items={certificateArtifacts}
+          index={viewing}
+          onClose={() => setViewing(null)}
+          onMove={setViewing}
+        />
+      )}
+    </>
+  );
+}
+
+export default function App() {
+  const { page, go } = usePage();
+  const [chaos, setChaos] = useState(false);
+  const [soundOn, setSoundOn] = useState(false);
+  const [secret, setSecret] = useState(false);
+  const typed = useRef("");
+  const [clickMarks, setClickMarks] = useState<{ id: number; x: number; y: number }[]>([]);
+
+  useInteractionFX(soundOn);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const key = event.key.toLowerCase();
+      if (key === "c") setChaos((current) => !current);
+      if (key.length === 1) {
+        typed.current = (typed.current + key).slice(-8);
+        if (typed.current === "gomugomu") {
+          typed.current = "";
+          setSecret(true);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const closeSecret = useCallback(() => setSecret(false), []);
+
+  const moveCursor = (event: PointerEvent<HTMLElement>) => {
+    event.currentTarget.style.setProperty("--cursor-x", `${event.clientX}px`);
+    event.currentTarget.style.setProperty("--cursor-y", `${event.clientY}px`);
+  };
+
+  const leaveClickMark = (event: PointerEvent<HTMLElement>) => {
+    if (event.button !== 0) return;
+    const mark = { id: Date.now(), x: event.clientX, y: event.clientY };
+    setClickMarks((current) => [...current.slice(-7), mark]);
+    window.setTimeout(() => {
+      setClickMarks((current) => current.filter((item) => item.id !== mark.id));
+    }, 850);
+  };
+
+  return (
+    <main
+      className={`${chaos ? "chaos-mode" : ""} ${secret ? "secret-mode" : ""}`}
+      onPointerMove={moveCursor}
+      onPointerDown={leaveClickMark}
+    >
+      <BootScreen />
+      <div className="neon-world" aria-hidden="true">
+        <span className="neon-blob blob-one" />
+        <span className="neon-blob blob-two" />
+        <span className="neon-blob blob-three" />
+        <span className="graffiti-loop loop-one" />
+        <span className="graffiti-loop loop-two" />
+        <span className="cyber-floor" />
+      </div>
+      <div className="cyber-overlay" aria-hidden="true" />
+      <div className="spray-field" aria-hidden="true">
+        <i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
+      </div>
+      <NeonTrail intense={chaos} />
+      <div className="cursor-dot" aria-hidden="true" />
+      <div className="cursor-ring" aria-hidden="true"><span>+</span></div>
+      <div className="click-marks" aria-hidden="true">
+        {clickMarks.map((mark) => (
+          <span
+            key={mark.id}
+            style={{ left: mark.x, top: mark.y } as CSSProperties}
+          >
+            <i /><i /><i /><i /><b>+</b>
+          </span>
+        ))}
+      </div>
+      <div className="registration-mark reg-one" aria-hidden="true">+</div>
+      <div className="registration-mark reg-two" aria-hidden="true">+</div>
+      <div className="side-spec" aria-hidden="true">
+        <span>RH—25</span><i /><span>ROUGHLY PRECISE</span><i /><span>1000M COOL</span>
+      </div>
+      <Hud />
+      <button
+        className={`sound-switch ${soundOn ? "on" : ""}`}
+        type="button"
+        onClick={() => setSoundOn(!soundOn)}
+        aria-pressed={soundOn}
+        data-magnet
+      >
+        <span className="eq" aria-hidden="true"><i /><i /><i /><i /></span>
+        SOUND {soundOn ? "ON" : "OFF"}
+      </button>
+      <button
+        className="chaos-switch"
+        type="button"
+        onClick={() => setChaos(!chaos)}
+        aria-pressed={chaos}
+        data-magnet
+      >
+        <span className="switch-light" />
+        <span>{chaos ? "NEON OVERDRIVE: ON" : "ENGAGE OVERDRIVE"}</span>
+        <strong>{chaos ? "SYSTEM // UNSTABLE" : "PRESS C"}</strong>
+      </button>
+      <Header page={page} go={go} />
+      <div className="route-wipe" key={`wipe-${page}`} aria-hidden="true" />
+      <div className="page-stage" key={page}>
+        {page === "/" && <Home go={go} soundOn={soundOn} />}
+        {page === "/projects" && <ProjectsPage />}
+        {page === "/certificates" && <CertificatesPage />}
+      </div>
+      <Footer />
+      {secret && <GomuOverlay onClose={closeSecret} />}
+    </main>
+  );
+}
